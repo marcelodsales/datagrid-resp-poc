@@ -228,8 +228,10 @@ In a separate terminal, start the Quarkus app that connects to Data Grid via the
 
 ```bash
 cd apps/external-cache-client
-DG_PASSWORD=<your-healthcare-password> mvn quarkus:dev
+DG_PASSWORD=h34lthc4r3! mvn quarkus:dev
 ```
+
+> If you changed the password in `manifests/03-healthcare-credentials.yaml`, replace `h34lthc4r3!` with the value you used.
 
 ### 4.2 Verify connection
 
