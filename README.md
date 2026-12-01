@@ -470,6 +470,11 @@ spec:
   container:
     cpu: "500m"
     memory: "1Gi"
+  security:
+    endpointSecretName: healthcare-credentials
+    endpointEncryption:
+      type: Secret
+      certSecretName: healthcare-tls
   scheduling:
     affinity:
       podAntiAffinity:
@@ -480,11 +485,6 @@ spec:
                 matchLabels:
                   infinispan_cr: healthcare
               topologyKey: kubernetes.io/hostname
-  security:
-    endpointSecretName: healthcare-credentials
-    endpointEncryption:
-      type: Secret
-      certSecretName: healthcare-tls
   expose:
     type: Route
     host: respcache.apps.ocp4.masales.cloud
@@ -517,6 +517,10 @@ spec:
   container:
     cpu: "1000m"
     memory: "2Gi"
+  security:
+    endpointSecretName: platform-credentials
+    endpointEncryption:
+      type: Service
   scheduling:
     affinity:
       podAntiAffinity:
@@ -527,10 +531,6 @@ spec:
                 matchLabels:
                   infinispan_cr: platform
               topologyKey: kubernetes.io/hostname
-  security:
-    endpointSecretName: platform-credentials
-    endpointEncryption:
-      type: Service
   expose:
     type: Route
 ```
@@ -923,7 +923,7 @@ All application images are built directly on OpenShift using **Binary Builds**. 
 
 | App | Runtime | Dockerfile Base | Source |
 |-----|---------|----------------|--------|
-| `redis-client-app` | Spring Boot 3 | `registry.access.redhat.com/ubi9/openjdk-25-runtime` | `apps/redis-client-app/` |
+| `redis-client-app` | Spring Boot 3 | `registry.access.redhat.com/ubi9/openjdk-21-runtime` | `apps/redis-client-app/` |
 | `spring-cache-app` | Spring Boot 3 | `registry.access.redhat.com/ubi9/openjdk-21-runtime` | `apps/spring-cache-app/` |
 | `spring-session-app` | Spring Boot 3 | `registry.access.redhat.com/ubi9/openjdk-21-runtime` | `apps/spring-session-app/` |
 

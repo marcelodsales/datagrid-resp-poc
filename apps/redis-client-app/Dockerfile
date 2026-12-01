@@ -1,13 +1,13 @@
 FROM docker.io/redis:7 AS redis-bin
 
-FROM registry.access.redhat.com/ubi9/openjdk-25:latest AS builder
+FROM registry.access.redhat.com/ubi9/openjdk-21:latest AS builder
 USER 0
 WORKDIR /build
 COPY pom.xml .
 COPY src src
 RUN mvn package -DskipTests -q
 
-FROM registry.access.redhat.com/ubi9/openjdk-25-runtime:latest
+FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
 USER 0
 COPY --from=redis-bin /usr/local/bin/redis-cli /usr/local/bin/redis-cli
 USER 185

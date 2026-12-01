@@ -18,6 +18,7 @@ spec:
       containers:
         - name: spring-cache-app
           image: image-registry.openshift-image-registry.svc:5000/rhdg-poc-test/spring-cache-app:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
               name: http
