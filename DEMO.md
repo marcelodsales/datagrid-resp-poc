@@ -29,8 +29,12 @@ Expected:
 
 ```json
 {
+  "cluster": "redis-standalone",
+  "cache": "db0",
+  "mode": "standalone",
   "backend_host": "redis",
   "backend_port": 6379,
+  "backend_user": "default",
   "status": "connected",
   "ping": "PONG"
 }
@@ -145,8 +149,10 @@ Expected:
 {
   "cluster": "healthcare",
   "cache": "respCache",
+  "mode": "distributed",
   "backend_host": "healthcare",
   "backend_port": 11222,
+  "backend_user": "app-healthcare",
   "status": "connected",
   "ping": "PONG"
 }
@@ -235,9 +241,10 @@ Expected:
 
 ```json
 {
-  "host": "respcache.apps.<your-cluster-domain>",
-  "port": 443,
-  "connected": true
+  "backend": "Data Grid (RESP)",
+  "library": "Jedis 8.0.1",
+  "protocol": "RESP",
+  "status": "PONG"
 }
 ```
 
