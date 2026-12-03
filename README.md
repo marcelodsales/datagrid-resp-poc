@@ -244,7 +244,7 @@ The sections below provide detailed explanations, full YAML contents, and design
 | Namespace | `rhdg-poc-test` |
 | Data Grid version | 8.6.3-1 (upgrade strategy: `InPlaceRolling`) |
 | Operator channel | `stable` |
-| TLS | Automatic via OpenShift service serving certificates |
+| TLS | `healthcare`: cert-manager certificate (`type: Secret`, external RESP Route); `platform`: OpenShift service serving certificates (`type: Service`) |
 | Monitoring | Prometheus ServiceMonitor (auto-created by Operator) |
 
 ### 4.1 Upstream Equivalents
@@ -1031,7 +1031,7 @@ Requires the Grafana Operator installed with a Grafana instance configured to re
 |----|----------|-----------|
 | AD-1 | Operator over Helm | Operator provides Cache, Batch, Backup/Restore CRDs for declarative management |
 | AD-2 | Multiple isolated clusters per tenant | One Operator, multiple Infinispan CRs. Each creates an independent cluster with own StatefulSet, RBAC, and config |
-| AD-3 | TLS with OpenShift service certificates | `type: Service`, auto-generated and auto-renewed, no manual cert management |
+| AD-3 | TLS per cluster: cert-manager for `healthcare`, OpenShift service certificates for `platform` | `healthcare` needs the external Route hostname in the certificate SANs for external RESP clients, which service certificates do not include; `platform` has no external RESP access, so `type: Service` (auto-generated, auto-renewed) is enough |
 | AD-4 | Monitoring via Prometheus | Operator auto-creates ServiceMonitor; metrics on port 11223 |
 | AD-5 | Cache mode per cache, not per cluster | Both distributed and replicated caches coexist in the same cluster |
 | AD-6 | RESP for Redis compatibility | Data Grid's RESP endpoint allows existing Redis clients (Jedis) to work without code changes |
