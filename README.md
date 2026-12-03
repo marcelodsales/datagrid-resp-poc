@@ -242,7 +242,7 @@ The sections below provide detailed explanations, full YAML contents, and design
 |-----------|---------|
 | OpenShift version | 4.17+ (validated on 4.22) |
 | Namespace | `rhdg-poc-test` |
-| Data Grid version | 8.6.0-1 |
+| Data Grid version | 8.6.3-1 (upgrade strategy: `InPlaceRolling`) |
 | Operator channel | `stable` |
 | TLS | Automatic via OpenShift service serving certificates |
 | Monitoring | Prometheus ServiceMonitor (auto-created by Operator) |
@@ -463,7 +463,9 @@ metadata:
     infinispan.org/monitoring: "true"
 spec:
   replicas: 2
-  version: 8.6.0-1
+  version: 8.6.3-1
+  upgrades:
+    type: InPlaceRolling
   configMapName: healthcare-server-config
   service:
     type: DataGrid
@@ -507,7 +509,9 @@ metadata:
     infinispan.org/monitoring: "true"
 spec:
   replicas: 3
-  version: 8.6.0-1
+  version: 8.6.3-1
+  upgrades:
+    type: InPlaceRolling
   configMapName: platform-server-config
   service:
     type: DataGrid
